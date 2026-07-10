@@ -1,0 +1,118 @@
+**✅ 项目已按要求完成总结与初始化**
+
+默认使用 **OKX 期货合约**（BTC-USDT-SWAP），仅提供 Telegram 通知，不自动下单。
+
+以下是完整项目开发文档（已保存为 `SMC_ICT_2022_Quant/README.md`）：
+
+---
+
+### SMC ICT 2022 Model 量化交易项目（完整开发文档）
+
+**项目名称**：SMC_ICT_2022_Quant
+**版本**：v0.2
+**默认交易所**：OKX（期货永续合约）
+**核心模式**：1H Bias 判断 + 5m 精确入场 + Killzone 流动性猎杀
+**输出**：回测报告 + 实时 Telegram 交易计划通知（人工手动下单）
+
+#### 1. 项目目标
+- 将 ICT 2022 Model 高度标准化
+- 支持 OKX 期货数据接入
+- 实现回测 + 实时信号监控
+- 严格 Confluence 规则 + 风险管理
+- 只通知、不自动下单（安全第一）
+
+#### 2. 交易策略（标准化 2022 Model）
+
+**Bias 判断（1H 图）**：
+- 牛市：BOS 向上 + Higher Lows
+- 熊市：BOS 向下 + Lower Highs
+- 只顺势交易
+
+**Killzone（UTC）**：
+- London：07:00–10:00
+- New York（最高优先级）：13:30–17:00
+
+**入场 Confluence（5m，至少 3 项，推荐 ≥4）**：
+1. Liquidity Sweep（扫荡关键高低点）
+2. BOS/MSS/CHOCH + Displacement
+3. 价格回撤到 Order Block + FVG 重叠
+4. 在 Killzone 内
+5. 蜡烛形态确认
+
+**风险管理**：
+- 单笔风险 0.5–1%
+- R:R ≥ 1:2
+- 止损置于 OB/FVG 外
+- 部分止盈 + 追踪
+
+#### 3. 项目结构（已创建）
+
+- `README.md`（本文件）
+- `config/settings.py`（OKX + Telegram 配置）
+- `src/data_fetcher.py`（OKX 期货数据获取）
+- `src/live_trader.py`（实时监控 + 通知）
+- `src/backtest.py`（回测）
+- `src/indicators/smc_indicators.py`（待完善核心逻辑）
+- `requirements.txt`
+
+#### 4. 安装与运行
+
+```bash
+# 1. 克隆或创建项目文件夹
+pip install ccxt pandas numpy python-telegram-bot pytz backtesting
+
+# 2. 编辑 config/settings.py 填入 Telegram Token 和 Chat ID
+# 3. 测试数据获取
+python src/data_fetcher.py
+
+# 4. 运行实时通知（推荐后台运行）
+python src/live_trader.py
+```
+
+#### 5. 核心文件说明
+
+**config/settings.py**
+- 默认 `EXCHANGE_NAME = "okx"`
+- `SYMBOL = "BTC-USDT-SWAP"`（期货永续）
+- Telegram 配置
+
+**src/data_fetcher.py**
+- 统一支持 OKX 期货合约数据
+- 可轻松切换 Binance
+
+**src/live_trader.py**
+- 每 5 分钟检查一次
+- 仅 Killzone 时段运行
+- 推送详细交易计划（入场价、止损、止盈、理由、Confluence 分数）
+
+**回测**
+- 使用 `backtesting.py`
+- 支持历史数据回测与绩效分析
+
+#### 6. 下一步开发建议
+
+1. 完善 `src/indicators/smc_indicators.py`（FVG、OB、BOS、Confluence 评分）
+2. 实现完整 `strategy.py` 逻辑
+3. 运行回测并优化参数
+4. 模拟盘验证 1–2 个月
+
+#### 7. 重要提醒
+
+- **交易有风险**：本项目仅供学习与研究
+- 期货杠杆请谨慎（建议 ≤10x）
+- 所有信号需人工审核后手动下单
+- 注意 OKX 资金费率与滑点
+- 严格遵守风险管理规则
+
+---
+
+**项目文件已在工作目录中生成**，你可以直接复制使用。
+
+**需要我继续生成以下任意文件吗？**
+- `src/indicators/smc_indicators.py`（核心 SMC 逻辑 + Confluence 评分）
+- `src/live_trader.py`（完整实时版本）
+- `src/backtest.py`（完整回测脚本）
+
+告诉我具体需求，我马上提供可运行代码。
+
+准备好后即可开始回测与实盘监控流程！交易谨慎，祝交易顺利。

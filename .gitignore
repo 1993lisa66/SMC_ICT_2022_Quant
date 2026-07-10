@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Credentials (敏感凭据)
+config/credentials.py
+
+# Data (大数据文件)
+data/*.csv
+data/*.parquet
+
+# Logs
+logs/*.log
+logs/*.csv
+
+# Results
+results/*.png
+results/*.html
+results/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env

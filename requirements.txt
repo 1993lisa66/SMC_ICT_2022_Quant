@@ -1,0 +1,40 @@
+# ICT 2022 SMC Quantitative Trading Project Dependencies
+# Install: pip install -r requirements.txt
+
+# Data & Computation
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Crypto Exchange Data
+ccxt>=4.0.0
+
+# SMC Indicators (Smart Money Concepts)
+smartmoneyconcepts>=0.0.27
+
+# Backtesting Framework
+backtesting>=0.3.3
+
+# Visualization
+plotly>=5.15.0
+matplotlib>=3.7.0
+
+# Technical Indicators (optional, for ATR etc.)
+# TA-Lib>=0.4.28
+
+# WebSocket / Real-time
+websocket-client>=1.6.0
+
+# Scheduling
+schedule>=1.2.0
+
+# Telegram Bot Notifications
+python-telegram-bot>=20.0
+
+# Testing
+pytest>=7.0.0
+
+# Jupyter (exploration)
+jupyter>=1.0.0
